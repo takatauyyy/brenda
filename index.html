@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Amigo Invisible - Brenda</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ec4899" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Amigo Invisible" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fffafb;
+      --pink-soft: #fce7f3;
+      --pink-mid: #f472b6;
+      --pink-main: #db2777;
+      --pink-dark: #9d174d;
+      --wine-title: #8b1e41;
+      --gold-champagne: #d4af37;
+      --text-main: #3f2e3e;
+      --text-muted: #7a5c78;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top left, #ffe4e6 0%, var(--bg-cream) 45%, #fdf2f8 100%);
+      color: var(--text-main);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow-x: hidden;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: #f9a8d4;
+      top: -60px;
+      right: -60px;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: #fde68a;
+      bottom: -80px;
+      left: -80px;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 470px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-radius: 28px;
+      padding: 2.1rem 1.35rem;
+      box-shadow: 0 20px 45px -15px rgba(219, 39, 119, 0.16);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, var(--pink-soft), #fef3c7);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--pink-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .icon-circle {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1.1rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbcfe8, #f472b6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      box-shadow: 0 10px 25px -5px rgba(244, 114, 182, 0.45);
+      border: 2px solid #fff;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      line-height: 1.3;
+      color: var(--pink-dark);
+      margin-bottom: 0.7rem;
+    }
+
+    p.subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 0.95rem 1.15rem;
+      border-radius: 16px;
+      border: 1.5px solid #fbcfe8;
+      background: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      text-align: center;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    input[type="password"]:focus {
+      border-color: var(--pink-main);
+      box-shadow: 0 0 0 4px rgba(219, 39, 119, 0.1);
+    }
+
+    button.btn-primary {
+      width: 100%;
+      padding: 0.95rem 1.25rem;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--pink-main), #ec4899);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 20px -6px rgba(219, 39, 119, 0.45);
+    }
+
+    .error-msg {
+      color: #e11d48;
+      font-size: 0.85rem;
+      margin-top: 0.65rem;
+      min-height: 1.2rem;
+      font-weight: 500;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .welcome-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      line-height: 1.25;
+      background: linear-gradient(135deg, var(--pink-dark), var(--pink-main), #b45309);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Pestañas de pistas */
+    .clue-tabs {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.6rem 0.75rem;
+      border-radius: 14px;
+      border: 1.5px solid #fbcfe8;
+      background: #fff;
+      color: var(--pink-dark);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--pink-main), #ec4899);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px -6px rgba(219, 39, 119, 0.45);
+    }
+
+    /* Pista 1: Sopa de letras */
+    .clue-poster {
+      background: #f8d4e0;
+      border-radius: 22px;
+      padding: 1.35rem 0.85rem 1.25rem;
+      border: 1.5px solid rgba(157, 23, 77, 0.22);
+    }
+
+    .poster-heading {
+      font-family: 'Playfair Display', serif;
+      color: var(--wine-title);
+      font-size: 1.25rem;
+      line-height: 1.28;
+      margin-bottom: 0.9rem;
+    }
+
+    .poster-heading span.italic-line {
+      font-style: italic;
+      font-size: 1.35rem;
+      display: block;
+      margin-top: 0.1rem;
+    }
+
+    .grid-outer {
+      background: #c93b6b;
+      padding: 6px;
+      border-radius: 16px;
+      box-shadow: 0 8px 18px rgba(139, 30, 65, 0.16);
+    }
+
+    .grid-inner {
+      background: #fff6f9;
+      border: 2px solid #9d174d;
+      border-radius: 12px;
+      padding: 6px 4px;
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      gap: 1px;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(0.62rem, 2.7vw, 0.88rem);
+      font-weight: 700;
+      color: #2b1d28;
+      background: transparent;
+      border: none;
+      border-radius: 999px;
+      user-select: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .cell:active {
+      transform: scale(0.92);
+    }
+
+    .cell.marked {
+      background: #ec4899;
+      color: #ffffff;
+    }
+
+    .grid-hint {
+      margin-top: 0.65rem;
+      font-size: 0.76rem;
+      color: var(--wine-title);
+      opacity: 0.85;
+    }
+
+    /* Pista 2: Tarjeta de emojis */
+    .emoji-card-poster {
+      background: #f8d4e0;
+      border-radius: 22px;
+      padding: 1.5rem 1rem;
+      border: 2px solid rgba(157, 23, 77, 0.25);
+    }
+
+    .emoji-sub {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--wine-title);
+      margin-bottom: 1.1rem;
+    }
+
+    .emoji-inner-box {
+      background: #fff9fb;
+      border: 2px dashed rgba(157, 23, 77, 0.38);
+      border-radius: 18px;
+      padding: 1.65rem 0.9rem;
+      box-shadow: 0 8px 20px rgba(139, 30, 65, 0.08);
+    }
+
+    .emoji-prompt {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #3b2632;
+      margin-bottom: 1.2rem;
+    }
+
+    .emoji-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: clamp(1.45rem, 6vw, 1.9rem);
+      line-height: 1.2;
+      margin-bottom: 1.3rem;
+    }
+
+    .emoji-question {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--wine-title);
+    }
+
+    .lock-again {
+      margin-top: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+      opacity: 0.75;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.3s ease-in-out;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main id="lock-screen" class="card">
+    <div class="badge">Pistas Disponibles</div>
+    <div class="icon-circle">🧩</div>
+    <h1>Brenda, tus pistas ya están publicadas.</h1>
+    <p class="subtitle">Escribe tu clave secreta para ver las pistas de tu amigo invisible.</p>
+    <form id="unlock-form" class="input-group">
+      <input type="password" id="secret-input" placeholder="Escribe la clave secreta..." autocomplete="off" required />
+      <button type="submit" class="btn-primary">Ver mis pistas</button>
+    </form>
+    <p id="error-text" class="error-msg"></p>
+  </main>
+
+  <main id="welcome-screen" class="card hidden">
+    <div class="badge">Brenda • Amigo Invisible</div>
+    <h1 class="welcome-title">Brenda, bienvenida a tu página del amigo invisible.</h1>
+
+    <div class="clue-tabs" role="tablist" aria-label="Pistas disponibles">
+      <button id="tab-pista-1" class="tab-btn active" type="button" role="tab" aria-selected="true">
+        Pista 1: Sopa
+      </button>
+      <button id="tab-pista-2" class="tab-btn" type="button" role="tab" aria-selected="false">
+        Pista 2: Emojis
+      </button>
+    </div>
+
+    <!-- PISTA 1 -->
+    <section id="panel-pista-1" class="clue-poster" role="tabpanel" aria-labelledby="tab-pista-1">
+      <div class="poster-heading">
+        Brenda, una sopa de letras
+        <br />
+        hecha con cariño para tu
+        <span class="italic-line">amigo invisible</span>
+      </div>
+
+      <div class="grid-outer">
+        <div id="wordsearch-grid" class="grid-inner"></div>
+      </div>
+      <p class="grid-hint">Toca las letras para marcarlas mientras buscas</p>
+    </section>
+
+    <!-- PISTA 2 -->
+    <section id="panel-pista-2" class="emoji-card-poster hidden" role="tabpanel" aria-labelledby="tab-pista-2">
+      <div class="poster-heading">
+        ¡Una pista para Brenda!
+        <span class="italic-line">De tu Amigo Invisible ✨</span>
+      </div>
+      <p class="emoji-sub">Segunda pista</p>
+
+      <div class="emoji-inner-box">
+        <p class="emoji-prompt">Estos emojis me describen:</p>
+        <div class="emoji-row" aria-label="Emojis: risa con lágrimas, enamorado, palomitas, sorprendido, rayo, enchufe, triste">
+          <span>😂</span>
+          <span>😍</span>
+          <span>🍿</span>
+          <span>😳</span>
+          <span>⚡</span>
+          <span>🔌</span>
+          <span>😢</span>
+        </div>
+        <p class="emoji-question">¿Ya sabes quién soy? 🕵️‍♂️🔍</p>
+      </div>
+    </section>
+
+    <button id="lock-btn" class="lock-again">Volver a bloquear página</button>
+  </main>
+
+  <script>
+    const CLAVE_SECRETA = "brenda2026";
+
+    const FILAS = [
+      "ULEALEGRIAKLGDX",
+      "WETYZCQRIMESGPC",
+      "COLSLNDBLKPYCMO",
+      "RJMANATYOXTLOVU",
+      "DMFGRACIOSESJVS",
+      "FULEQSUDEGEZNDL",
+      "SKGRACIOSESDNOZ",
+      "UOEAIUARSSRZTGA",
+      "NYDSJNSEIQVRISA",
+      "VIQMZSNCVORSAWR",
+      "UYCONCESSIONHNZ",
+      "XYUFPDCBUEJFOND",
+      "BJMAZBOBVCQSFYT",
+      "VISIONPMGLFLODG",
+      "TZABNGUNSVXQESN"
+    ];
+
+    const lockScreen = document.getElementById("lock-screen");
+    const welcomeScreen = document.getElementById("welcome-screen");
+    const unlockForm = document.getElementById("unlock-form");
+    const secretInput = document.getElementById("secret-input");
+    const errorText = document.getElementById("error-text");
+    const lockBtn = document.getElementById("lock-btn");
+    const gridEl = document.getElementById("wordsearch-grid");
+
+    const tab1 = document.getElementById("tab-pista-1");
+    const tab2 = document.getElementById("tab-pista-2");
+    const panel1 = document.getElementById("panel-pista-1");
+    const panel2 = document.getElementById("panel-pista-2");
+
+    renderizarSopa();
+
+    if (localStorage.getItem("brenda_unlocked") === "true") {
+      mostrarPistas(false);
+    }
+
+    tab1.addEventListener("click", () => seleccionarPista(1));
+    tab2.addEventListener("click", () => seleccionarPista(2));
+
+    function seleccionarPista(numero) {
+      const esUno = numero === 1;
+      tab1.classList.toggle("active", esUno);
+      tab2.classList.toggle("active", !esUno);
+      tab1.setAttribute("aria-selected", String(esUno));
+      tab2.setAttribute("aria-selected", String(!esUno));
+      panel1.classList.toggle("hidden", !esUno);
+      panel2.classList.toggle("hidden", esUno);
+    }
+
+    function renderizarSopa() {
+      gridEl.innerHTML = "";
+      FILAS.forEach((fila, rIdx) => {
+        [...fila].forEach((letra, cIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cell";
+          btn.textContent = letra;
+          btn.setAttribute("aria-label", `Fila ${rIdx + 1}, columna ${cIdx + 1}: ${letra}`);
+          btn.addEventListener("click", () => {
+            btn.classList.toggle("marked");
+          });
+          gridEl.appendChild(btn);
+        });
+      });
+    }
+
+    unlockForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const valor = secretInput.value.trim().toLowerCase();
+
+      if (valor === CLAVE_SECRETA.toLowerCase()) {
+        localStorage.setItem("brenda_unlocked", "true");
+        errorText.textContent = "";
+        mostrarPistas(true);
+      } else {
+        errorText.textContent = "Clave incorrecta. Inténtalo de nuevo.";
+        lockScreen.classList.remove("shake");
+        void lockScreen.offsetWidth;
+        lockScreen.classList.add("shake");
+        secretInput.value = "";
+        secretInput.focus();
+      }
+    });
+
+    lockBtn.addEventListener("click", () => {
+      localStorage.removeItem("brenda_unlocked");
+      welcomeScreen.classList.add("hidden");
+      lockScreen.classList.remove("hidden");
+      secretInput.value = "";
+    });
+
+    function mostrarPistas(conConfeti) {
+      lockScreen.classList.add("hidden");
+      welcomeScreen.classList.remove("hidden");
+      if (conConfeti) lanzarConfeti();
+    }
+
+    function lanzarConfeti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colores = ["#f472b6", "#db2777", "#fbcfe8", "#d4af37", "#fde047"];
+      const piezas = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 6 + 4,
+        c: colores[Math.floor(Math.random() * colores.length)],
+        vy: Math.random() * 3 + 2,
+        vx: Math.random() * 2 - 1,
+        rot: Math.random() * 360
+      }));
+
+      let frame = 0;
+      function animar() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        piezas.forEach((p) => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 160) requestAnimationFrame(animar);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animar();
+    }
+  </script>
+</body>
+</html>
